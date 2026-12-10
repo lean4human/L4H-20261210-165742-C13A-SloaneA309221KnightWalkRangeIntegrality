@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165742-C13A-SloaneA309221KnightWalkRangeIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Start a knight at the origin of the infinite chessboard $\\mathbb{Z}^2$ and choose each move independently and uniformly from the eight legal knight moves. Let $X_j$ be the square occupied after $j$ moves, with $X_0=(0,0)$. Write $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ for the expected number of distinct squares visited in $n$ moves, including the starting square.\n\nOEIS A309221 sets $a(0)=1$ and defines $a(n)=2^{3n-3}E(n)$ for positive integers $n$. Prove that $a(n)\\in\\mathbb{Z}$ for every integer $n\\ge 1$.",
+          "title": "Sloane’s integrality conjecture for the normalized expected range of a knight’s random walk",
+          "value": "The conjecture says that after $n\\ge 1$ moves, the reduced denominator of the expected range divides $8^{n-1}$."
+        },
+        "zh": {
+          "statement": "在无限棋盘 $\\mathbb{Z}^2$ 上，让国际象棋的马从原点出发，每一步独立地从八种合法马步中等概率选取一步。记 $X_j$ 为走完第 $j$ 步后所在的格子，且 $X_0=(0,0)$。令 $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ 为走 $n$ 步时访问的不同格子数的期望，其中计入起点。\n\nOEIS A309221 规定 $a(0)=1$，并对正整数 $n$ 定义 $a(n)=2^{3n-3}E(n)$。证明对每个整数 $n\\ge 1$，都有 $a(n)\\in\\mathbb{Z}$。",
+          "title": "斯隆关于马步随机游走期望访问格数的归一化整数性猜想",
+          "value": "这个猜想断言，走 $n\\ge 1$ 步后，期望访问格数在约分后的分母整除 $8^{n-1}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "A309221, COMMENTS, second paragraph (the normalization and its integrality conjecture).",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane posed the integrality conjecture in OEIS A309221. Trureturing’s fixed declaration D5.S3.StatisticalMechanics.RandomWalks.KnightWalkRangeIntegrality.result proves it for every positive step count.",
+        "revision": "2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
+        "sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53"
+      },
+      "state": "preparing",
+      "target_digest": "78d8c2be2c584d9cb01745131eeb090292be8cb5b859747612e7d81ecf7ebfa9"
+    }
+  }
 }
