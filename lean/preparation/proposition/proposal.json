@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The allowed increments are $(\\pm 1,\\pm 2)$ and $(\\pm 2,\\pm 1)$, with all sign combinations allowed. All $8^n$ sequences of $n$ moves have the same probability.",
+      "id": "walk-model",
+      "lean_fragment": "private def knightWalkMove : Fin 8 → ℤ × ℤ :=\n  ![(1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (-1, 2)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_j$ be the square occupied after $j$ moves, with $X_0=(0,0)$. Write $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ for the expected number of distinct squares visited in $n$ moves, including the starting square.",
+      "id": "visited-range",
+      "lean_fragment": "private def knightWalkPosition {n : ℕ} (w : Fin n → Fin 8) (j : ℕ) : ℤ × ℤ :=\n  ∑ i : Fin n, if (i : ℕ) < j then knightWalkMove (w i) else 0\n\nprivate def knightWalkVisited {n : ℕ} (w : Fin n → Fin 8) : Finset (ℤ × ℤ) :=\n  (range (n + 1)).image (knightWalkPosition w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ for the expected number of distinct squares visited in $n$ moves, including the starting square.",
+      "id": "uniform-expectation",
+      "lean_fragment": "private def knightWalkExpectedRange (n : ℕ) : ℚ :=\n  (∑ w : Fin n → Fin 8, ((knightWalkVisited w).card : ℚ)) / 8 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS A309221 sets $a(0)=1$ and defines $a(n)=2^{3n-3}E(n)$ for positive integers $n$. Prove that $a(n)\\in\\mathbb{Z}$ for every integer $n\\ge 1$.",
+      "id": "positive-step-integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, knightWalkExpectedRange n * 2 ^ (3 * n - 3) = (m : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the expected range by averaging the number of distinct squares visited over all equally likely move sequences, including the starting square, and states the normalized integrality claim for every positive step count.",
+      "credit": "N. J. A. Sloane posed the conjecture in his 2019 OEIS entry. Trureturing subsequently proved the claim for all positive step counts in its recorded Lean theorem.",
+      "motivation": "The expected range measures how many different squares a knight visits on average. The conjecture concerns whether its reduced denominator divides eight raised to the power one less than the number of moves, for each positive number of moves.",
+      "statement": "Start a knight at the origin of the infinite chessboard $\\mathbb{Z}^2$ and choose each move independently and uniformly from the eight legal knight moves. Let $X_j$ be the square occupied after $j$ moves, with $X_0=(0,0)$. Write $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ for the expected number of distinct squares visited in $n$ moves, including the starting square.\n\nOEIS A309221 sets $a(0)=1$ and defines $a(n)=2^{3n-3}E(n)$ for positive integers $n$. Prove that $a(n)\\in\\mathbb{Z}$ for every integer $n\\ge 1$.",
+      "title": "Sloane’s integrality conjecture for the normalized expected range of a knight’s random walk"
+    },
+    "zh": {
+      "contribution": "冻结目标对所有等概率的步序列取平均，以每条路径访问的不同格子数为取值并计入起点，陈述了所有正步数下归一化后的整数性。",
+      "credit": "斯隆于二零一九年在整数数列在线百科全书中提出该猜想。Trureturing 后来在已登记的 Lean 定理中证明了所有正步数的情形。",
+      "motivation": "期望访问格数衡量国际象棋的马平均访问了多少不同格子。猜想问的是，对任意正步数，把这项期望写成既约分数后，其分母是否整除八的相应次幂，指数为步数减一。",
+      "statement": "在无限棋盘 $\\mathbb{Z}^2$ 上，让国际象棋的马从原点出发，每一步独立地从八种合法马步中等概率选取一步。记 $X_j$ 为走完第 $j$ 步后所在的格子，且 $X_0=(0,0)$。令 $E(n)=\\mathbb{E}[|\\{X_0,X_1,\\ldots,X_n\\}|]$ 为走 $n$ 步时访问的不同格子数的期望，其中计入起点。\n\nOEIS A309221 规定 $a(0)=1$，并对正整数 $n$ 定义 $a(n)=2^{3n-3}E(n)$。证明对每个整数 $n\\ge 1$，都有 $a(n)\\in\\mathbb{Z}$。",
+      "title": "斯隆关于马步随机游走期望访问格数的归一化整数性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165742-C13A-SloaneA309221KnightWalkRangeIntegrality",
+  "review_scope": {
+    "boundary_cases": "The first visited site is the origin and the last site is included. Repeated visits count once. The first positive step count is included and the externally assigned zero-step value is stated separately.",
+    "correspondence": {
+      "conclusion": "At every positive step count the rational expected range, multiplied by two raised to three times the step count minus three, equals an integer.",
+      "correspondence": "The frozen manuscript and Lean target agree on the walk, the finite average over all step sequences, the normalization and the positive universal quantifier.",
+      "definitions": "The infinite board is the integer lattice. Positions are partial sums of indexed knight moves, and the range is the set of squares at times from the start through the final move.",
+      "hypotheses": "The walk starts at the origin. Each move is uniform among the eight legal displacements and independent of earlier moves. The integrality statement concerns positive step counts.",
+      "reviewer": "site-review-Bj3oWmOxOJupnzclOD0IA4NTHvNCv9Y-GbtqaQAPtv8",
+      "scope": "The target covers the full integrality conjecture in the second COMMENTS paragraph. The companion sequences specify the expected range and the separately assigned zero-step value is background.",
+      "source_statement": "The second paragraph of COMMENTS in Sloane’s OEIS A309221 entry sets the zeroth term to one and conjectures integrality of the normalized expected range for every positive index."
+    },
+    "dependencies": "Mathlib supplies finite sums, finite sets, integer pairs and rational arithmetic. The target is self-contained. The separately prepared solution cites a fixed Trureturing theorem.",
+    "domains": "The grid coordinates are integers, each step is one of eight moves, the length and time indices are natural numbers, the expected range is rational and the witness is an integer.",
+    "nonvacuity": "At each positive step count the path making the first listed move at every step is admissible. At one step all eight walks have range size two.",
+    "preparer": "site-publication-2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
+    "reviewer": "site-review-Bj3oWmOxOJupnzclOD0IA4NTHvNCv9Y-GbtqaQAPtv8",
+    "source_sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53",
+    "target_digest": "78d8c2be2c584d9cb01745131eeb090292be8cb5b859747612e7d81ecf7ebfa9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane"
+    ],
+    "locator": "A309221, COMMENTS, second paragraph (the normalization and its integrality conjecture).",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane posed the integrality conjecture in OEIS A309221. Trureturing’s fixed declaration D5.S3.StatisticalMechanics.RandomWalks.KnightWalkRangeIntegrality.result proves it for every positive step count.",
+    "revision": "2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
+    "sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53"
+  },
+  "source_digest": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53",
+  "sources": {
+    "README.md": {
+      "sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nprivate def knightWalkMove : Fin 8 → ℤ × ℤ :=\n  ![(1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (-1, 2)]\n\nprivate def knightWalkPosition {n : ℕ} (w : Fin n → Fin 8) (j : ℕ) : ℤ × ℤ :=\n  ∑ i : Fin n, if (i : ℕ) < j then knightWalkMove (w i) else 0\n\nprivate def knightWalkVisited {n : ℕ} (w : Fin n → Fin 8) : Finset (ℤ × ℤ) :=\n  (range (n + 1)).image (knightWalkPosition w)\n\nprivate def knightWalkExpectedRange (n : ℕ) : ℚ :=\n  (∑ w : Fin n → Fin 8, ((knightWalkVisited w).card : ℚ)) / 8 ^ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, knightWalkExpectedRange n * 2 ^ (3 * n - 3) = (m : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "78d8c2be2c584d9cb01745131eeb090292be8cb5b859747612e7d81ecf7ebfa9"
+  },
+  "target_id": "proposition"
+}
