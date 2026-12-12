@@ -24,6 +24,30 @@
           "value": "这个猜想断言，走 $n\\ge 1$ 步后，期望访问格数在约分后的分母整除 $8^{n-1}$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first visited site is the origin and the last site is included. Repeated visits count once. The first positive step count is included and the externally assigned zero-step value is stated separately.",
+        "correspondence": {
+          "conclusion": "At every positive step count the rational expected range, multiplied by two raised to three times the step count minus three, equals an integer.",
+          "correspondence": "The frozen manuscript and Lean target agree on the walk, the finite average over all step sequences, the normalization and the positive universal quantifier.",
+          "definitions": "The infinite board is the integer lattice. Positions are partial sums of indexed knight moves, and the range is the set of squares at times from the start through the final move.",
+          "hypotheses": "The walk starts at the origin. Each move is uniform among the eight legal displacements and independent of earlier moves. The integrality statement concerns positive step counts.",
+          "reviewer": "site-review-Bj3oWmOxOJupnzclOD0IA4NTHvNCv9Y-GbtqaQAPtv8",
+          "scope": "The target covers the full integrality conjecture in the second COMMENTS paragraph. The companion sequences specify the expected range and the separately assigned zero-step value is background.",
+          "source_statement": "The second paragraph of COMMENTS in Sloane’s OEIS A309221 entry sets the zeroth term to one and conjectures integrality of the normalized expected range for every positive index."
+        },
+        "dependencies": "Mathlib supplies finite sums, finite sets, integer pairs and rational arithmetic. The target is self-contained. The separately prepared solution cites a fixed Trureturing theorem.",
+        "domains": "The grid coordinates are integers, each step is one of eight moves, the length and time indices are natural numbers, the expected range is rational and the witness is an integer.",
+        "evidence": {
+          "audit_sha256": "09ecf58c18883a651dc448d172d39ddf15b50031d45e4c1528cb8b211f460d84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f502d50f75ed261d4139841ee0a6a2d2a173672c5785a3cb68c47f03014c41df"
+        },
+        "nonvacuity": "At each positive step count the path making the first listed move at every step is admissible. At one step all eight walks have range size two.",
+        "preparer": "site-publication-2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
+        "reviewer": "site-review-Bj3oWmOxOJupnzclOD0IA4NTHvNCv9Y-GbtqaQAPtv8",
+        "source_sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53",
+        "target_digest": "78d8c2be2c584d9cb01745131eeb090292be8cb5b859747612e7d81ecf7ebfa9"
+      },
       "source": {
         "authors": [
           "N. J. A. Sloane"
@@ -34,7 +58,7 @@
         "revision": "2e23e1c1fdd3aa37e7ecc55482f0d48140a97db1",
         "sha256": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78d8c2be2c584d9cb01745131eeb090292be8cb5b859747612e7d81ecf7ebfa9"
     }
   }
