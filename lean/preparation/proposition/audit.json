@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All eight moves are nonzero, so a one-step walk leaves the origin. The zero-step convention requires an empty move sequence.",
+      "clause": "walk-model",
+      "conclusion": "The eight indexed displacements are precisely the legal knight moves. Every move sequence has the same weight in the expectation.",
+      "definitions": "The ordered pairs in the frozen vector list exactly the sign choices for one and two in both coordinate orders, all on the integer lattice.",
+      "dependencies": "This clause uses the finite eight-element move index and pairs of integers. The uniform weight of paths is accounted for by the expected-range definition.",
+      "hypotheses": "The eight moves are chosen independently and uniformly. The move vector supplies the eight outcomes and the uniform-expectation clause averages across all independent choices.",
+      "nonvacuity": "The first two vector entries are the distinct moves one right and two up, and two right and one up. All eight moves are available at every lattice point.",
+      "quantifiers": "At each time in a walk, either coordinate sign can be chosen for each ordering of the two step magnitudes. The eight choices apply at every step.",
+      "scope_and_credit": "The vector gives the walk model in Sloane’s expected-range conjecture. The fixed Trureturing theorem uses the same order of displacements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero every term of the position sum is zero. At the final time the sum uses all moves. A return to the origin leaves it present once in the image.",
+      "clause": "visited-range",
+      "conclusion": "The cardinality of the image counts distinct squares, including the starting and ending squares, as required by the expected range.",
+      "definitions": "The position at time j is the sum of moves at indices strictly less than j. The finite image of the time interval keeps each visited lattice point once.",
+      "dependencies": "The position depends on the move vector and finite prefix summation. The visited set is the finite image under the position function.",
+      "hypotheses": "The sum starts at the origin and each summand is an allowed knight displacement. The target permits returns and repeated visits.",
+      "nonvacuity": "A one-step walk visits the origin and the nonzero destination. This gives a finite image of two distinct squares.",
+      "quantifiers": "For any move sequence of length n, the visited set takes the positions at all integer times from zero through n inclusive.",
+      "scope_and_credit": "The original entry counts distinct squares visited on the infinite board. Its archived interpretation and the fixed Lean declaration both include the start.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero moves there is one empty sequence and one visited square. At one step the count is two for each of the eight sequences, so the expected range is two.",
+      "clause": "uniform-expectation",
+      "conclusion": "The resulting rational value is the expectation of the number of distinct visited squares, the ratio referenced by the two companion OEIS sequences.",
+      "definitions": "The integrand is each visited set’s cardinality, cast to the rationals. The denominator is eight raised to the number of steps, the number of move sequences.",
+      "dependencies": "This average uses the cardinality from the visited-range clause, the eight move indices and finite rational summation and division.",
+      "hypotheses": "Independent uniform choices give each full sequence the reciprocal of that count as its probability. The frozen target uses precisely this finite average.",
+      "nonvacuity": "A constant choice of the first move defines a path at every finite step count. The denominator is a positive power of eight, including the zeroth power.",
+      "quantifiers": "For each natural step count, the sum ranges over every function from the step indices to the eight move indices.",
+      "scope_and_credit": "Sloane’s entry identifies the expected range by its numerator and denominator sequences. The Lean definition computes the same average from move sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original gives the zero-step term separately as one. At one step the exponent is zero and the expected range is two, so the first positive case is included.",
+      "clause": "positive-step-integrality",
+      "conclusion": "The target asks for an integer witness whose rational cast equals the normalized expectation. This is the integrality assertion in the original conjecture.",
+      "definitions": "The normalization multiplies the rational expected range by two raised to three times the step count minus three. This exponent is nonnegative for every positive step count.",
+      "dependencies": "The proposition uses the rational expected-range definition, natural exponentiation and the integer cast to the rationals.",
+      "hypotheses": "The only explicit hypothesis on the step count is that it is at least one. The walk distribution has already been fixed as uniform over the eight moves at each step.",
+      "nonvacuity": "The lower bound admits the step count one, and every larger natural step count is admitted. The witness may depend on the step count.",
+      "quantifiers": "The target quantifies over every natural number at least one, which is exactly the set of positive integer indices in the question.",
+      "scope_and_credit": "N. J. A. Sloane posed the all-positive-steps conjecture. The later Trureturing declaration proves the same universal proposition in the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f502d50f75ed261d4139841ee0a6a2d2a173672c5785a3cb68c47f03014c41df",
+  "repository": "lean4human/L4H-20261210-165742-C13A-SloaneA309221KnightWalkRangeIntegrality",
+  "reviewer_operation": "site-review-Bj3oWmOxOJupnzclOD0IA4NTHvNCv9Y-GbtqaQAPtv8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry defines the expected range by referencing the companion numerator and denominator sequences, assigns one to the zeroth term and states a single conjecture about the normalized term at all positive indices. The frozen manuscript and the four clauses cover the eight legal moves and uniform law, all visited positions, their expected distinct count and the complete positive-step integrality assertion. The zero-step assignment is retained in the manuscript. Trureturing is credited for a subsequent proof of that assertion.",
+  "source_digest": "9c07293423e8e467e113b320ed9e10a492adf08a8431de040cca821324f14b53",
+  "target_id": "proposition"
+}
